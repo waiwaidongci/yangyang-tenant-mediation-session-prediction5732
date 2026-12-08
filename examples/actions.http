@@ -1,0 +1,155 @@
+@base = http://127.0.0.1:19813
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-mediation-language-offers
+Content-Type: application/json
+
+{
+  "name": "first-publication",
+  "baseline": "remote-pool",
+  "ttl": 60,
+  "budget": 200,
+  "min_sample": 1,
+  "scope_floor": 1,
+  "holdout_bp": 0,
+  "entries": [
+    {
+      "key": "remote-pool",
+      "label": "remote-pool operations unit",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "mode": "video",
+      "from": 33000,
+      "until": 47000,
+      "capacity": 8,
+      "window_buffer": 0,
+      "private": true
+    },
+    {
+      "key": "onsite-pool",
+      "label": "onsite-pool operations unit",
+      "languages": [
+        "fr",
+        "ar"
+      ],
+      "mode": "onsite",
+      "from": 30000,
+      "until": 48000,
+      "capacity": 12,
+      "window_buffer": 300,
+      "private": true
+    },
+    {
+      "key": "dirty-source"
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-mediation-language-offers
+Content-Type: application/json
+
+{
+  "edition": 1,
+  "epoch": 0,
+  "at": 80
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/bind-support-provider
+Content-Type: application/json
+
+{
+  "scope": "spring-appointments",
+  "key": "remote-pool",
+  "expected_generation": 0,
+  "at": 90
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/ingest-provider-roster
+Content-Type: application/json
+
+{
+  "scope": "spring-appointments",
+  "key": "remote-pool",
+  "generation": 1,
+  "sequence": 1,
+  "schema": 1,
+  "at": 100,
+  "payload": {
+    "confirmed_slots": 6,
+    "offline": false
+  }
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/bind-support-provider
+Content-Type: application/json
+
+{
+  "scope": "spring-appointments",
+  "key": "onsite-pool",
+  "expected_generation": 0,
+  "at": 90
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/ingest-provider-roster
+Content-Type: application/json
+
+{
+  "scope": "spring-appointments",
+  "key": "onsite-pool",
+  "generation": 1,
+  "sequence": 1,
+  "schema": 2,
+  "at": 100,
+  "payload": {
+    "seats": 9,
+    "minutes_delayed": 2,
+    "unconfirmed": 1,
+    "closed": false
+  }
+}
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/rank-language-support
+Content-Type: application/json
+
+{
+  "scope": "spring-appointments",
+  "at": 110,
+  "receipt": "first-result",
+  "language": "fr",
+  "modes": [
+    "onsite",
+    "video"
+  ],
+  "from": 36000,
+  "until": 39600,
+  "people": 2,
+  "privacy": true
+}

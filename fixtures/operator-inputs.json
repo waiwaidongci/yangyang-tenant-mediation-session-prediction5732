@@ -1,0 +1,86 @@
+{
+  "edition": {
+    "name": "first-publication",
+    "baseline": "remote-pool",
+    "ttl": 60,
+    "budget": 200,
+    "min_sample": 1,
+    "scope_floor": 1,
+    "holdout_bp": 0,
+    "entries": [
+      {
+        "key": "remote-pool",
+        "label": "remote-pool operations unit",
+        "languages": [
+          "fr",
+          "en"
+        ],
+        "mode": "video",
+        "from": 33000,
+        "until": 47000,
+        "capacity": 8,
+        "window_buffer": 0,
+        "private": true
+      },
+      {
+        "key": "onsite-pool",
+        "label": "onsite-pool operations unit",
+        "languages": [
+          "fr",
+          "ar"
+        ],
+        "mode": "onsite",
+        "from": 30000,
+        "until": 48000,
+        "capacity": 12,
+        "window_buffer": 300,
+        "private": true
+      },
+      {
+        "key": "dirty-source"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "scope": "spring-appointments",
+      "key": "remote-pool",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "confirmed_slots": 6,
+        "offline": false
+      }
+    },
+    {
+      "scope": "spring-appointments",
+      "key": "onsite-pool",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "seats": 9,
+        "minutes_delayed": 2,
+        "unconfirmed": 1,
+        "closed": false
+      }
+    }
+  ],
+  "request": {
+    "scope": "spring-appointments",
+    "at": 110,
+    "receipt": "first-result",
+    "language": "fr",
+    "modes": [
+      "onsite",
+      "video"
+    ],
+    "from": 36000,
+    "until": 39600,
+    "people": 2,
+    "privacy": true
+  }
+}
