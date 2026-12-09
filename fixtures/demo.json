@@ -228,5 +228,25 @@
       "epoch": 1,
       "at": 124
     }
+  },
+  {
+    "action": "settle-overdue-attendance",
+    "data": {
+      "batch": "first-sessions",
+      "scope": "spring-appointments",
+      "epoch": 1,
+      "since": 0,
+      "at": 124
+    },
+    "expect": {
+      "sessions": 2
+    }
+  },
+  {
+    "action": "read-settlement-batch",
+    "data": {
+      "batch": "first-sessions",
+      "at": 124
+    }
   }
 ]

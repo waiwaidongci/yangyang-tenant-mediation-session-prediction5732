@@ -52,3 +52,22 @@ class EventsTests(OperatorSetup, unittest.TestCase):
         self.assertEqual(read(111), 'open')
         self.assertEqual(read(110 + strategy.WINDOW), 'late_only')
         self.assertEqual(read(110 + 2*strategy.WINDOW), 'closed_without_label')
+
+    def test_unanswered_window_counts_as_overdue_then_closed_in_rate(self):
+        samples = {'scope': self.request['scope'], 'epoch': 1}
+        past = 110 + strategy.WINDOW
+        samples['at'] = past
+        state = self.invoke('sample-outcomes', samples)['items'][0]['state']
+        self.assertEqual(state, 'overdue')
+        samples['at'] = 110 + 2 * strategy.WINDOW
+        self.assertEqual(self.invoke('sample-outcomes', samples)['items'][0]['state'],
+                         'closed_without_label')
+
+    def test_summary_counts_overdue_as_missed_and_keeps_backfill_open(self):
+        samples = {'scope': self.request['scope'], 'epoch': 1, 'at': 110 + strategy.WINDOW}
+        totals = self.invoke('read-feedback-summary', samples)['totals']
+        self.assertEqual(len(totals), 1)
+        item = totals[0]
+        self.assertEqual((item['labeled'], item['pending'], item['overdue'], item['closed']),
+                         (0, 0, 1, 0))
+        self.assertEqual(item['attendance_rate'], 0.0)

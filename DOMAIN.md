@@ -6,7 +6,7 @@
 
 可用名额扣除待确认量，并按配置上限截取。用同版全语言确认率作为分语言估计的弱先验，再结合语言协助方式偏好和容量余度排序。该服务只安排会务语言支持。
 
-`stage-mediation-language-offers` 接收源清单并隔离坏行。`publish-mediation-language-offers` 发布候选；`bind-support-provider` 注册来源；`ingest-provider-roster` 保存按时间排序的上游快照。`rank-language-support` 会按活跃版本和当前来源生成排序及线上回执。`record-attendance-confirmation` 将结果写回到原曝光。导出样本保留待报告、超过窗口未报告和已标注的区别。受信采集端提交同一时间基准的秒值。`decision-preview` 可供运营核对候选输入，再决定是否进入实际流量。
+`stage-mediation-language-offers` 接收源清单并隔离坏行。`publish-mediation-language-offers` 发布候选；`bind-support-provider` 注册来源；`ingest-provider-roster` 保存按时间排序的上游快照。`rank-language-support` 会按活跃版本和当前来源生成排序及线上回执。`record-attendance-confirmation` 将结果写回到原曝光。`settle-overdue-attendance` 在登记窗口结束后把未回传记为逾期并纳入到场率，补录截止前仍可回传；`read-settlement-batch` 回读每批结算及迟到确认。导出样本保留待报告、逾期未回传和已标注的区别。受信采集端提交同一时间基准的秒值。`decision-preview` 可供运营核对候选输入，再决定是否进入实际流量。
 
 ## 边界与退化
 
@@ -14,6 +14,8 @@
 - 窗口两端必须保留配置里的准备缓冲。
 - 私密会谈候选只含配置允许私密的协调方式。
 - 迟到标签和未成熟标签分开保留，样本按原曝光版本归因。
+- 逾期回执进入到场率但保留补录资格；补录截止后记为 closed_without_label。
+- 同一场结算按回执幂等，重试不重复计入；已发邀请不因结算改变。
 - 坏帧占用来源序号，查线上现状时不沿用旧有效帧。
 - 迟到或相同序号内容冲突的帧不会回滚在线来源。
 - 切版使用发布代际做比较交换。回滚产生新代际，历史回执按原代际保存。

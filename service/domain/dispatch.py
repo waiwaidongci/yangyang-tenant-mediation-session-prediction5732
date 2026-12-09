@@ -28,7 +28,7 @@ def evaluate(db, request, active, policy):
     candidate_status = {}
     for key in active['entries']:
         candidate_status[key] = live_sources.view(db, request['scope'], key, request['at'], active['ttl'])
-    history = events.current(db, request['scope'], active['epoch'], request['at'])
+    history = events.current(db, request['scope'], active['epoch'], request['at'], policy)
     digest = blake2s(f"{active['edition']}:{policy.assignment_key(request)}".encode(), digest_size=8).digest()
     bucket = int.from_bytes(digest, 'big') % 10_000
     ranked = policy.select(active, request['input'], candidate_status, history, bucket)

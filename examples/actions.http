@@ -153,3 +153,38 @@ Content-Type: application/json
   "people": 2,
   "privacy": true
 }
+
+###
+
+# settle-overdue-attendance: settle the finished batch and preview the next session
+POST {{base}}/v1/actions/settle-overdue-attendance
+Content-Type: application/json
+
+{
+  "batch": "french-sessions",
+  "scope": "spring-appointments",
+  "epoch": 1,
+  "since": 0,
+  "at": 3810,
+  "next": {
+    "scope": "spring-appointments",
+    "at": 3811,
+    "language": "fr",
+    "modes": ["onsite", "video"],
+    "from": 36000,
+    "until": 39600,
+    "people": 2,
+    "privacy": true
+  }
+}
+
+###
+
+# read-settlement-batch: settled snapshot, current state and late confirmations
+POST {{base}}/v1/actions/read-settlement-batch
+Content-Type: application/json
+
+{
+  "batch": "french-sessions",
+  "at": 4000
+}

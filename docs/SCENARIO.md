@@ -18,3 +18,5 @@
 | 12 | `bind-support-provider` | HTTP 409 |
 | 13 | `read-decision-receipt` | 业务成功 |
 | 14 | `sample-outcomes` | 业务成功 |
+| 15 | `settle-overdue-attendance` | `inserted`、`states` |
+| 16 | `read-settlement-batch` | `current`、`late_confirmations` |
